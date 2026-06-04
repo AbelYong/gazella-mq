@@ -1,0 +1,22 @@
+services:
+  gazella-rabbitmq:
+    build: .
+    container_name: gazella_rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS}
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    restart: unless-stopped
+    networks:
+      - gazella-net
+
+volumes:
+  rabbitmq_data:
+
+networks:
+  gazella-net:
+    external: true
